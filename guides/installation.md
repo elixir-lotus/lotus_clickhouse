@@ -4,7 +4,7 @@ This guide walks through adding ClickHouse as a data source in a Lotus-powered a
 
 ## Prerequisites
 
-- An application with [Lotus](https://github.com/elixir-lotus/lotus) v1.0 installed and configured
+- An application with [Lotus](https://github.com/elixir-lotus/lotus) v2.0 installed and configured
 - A running ClickHouse instance (local, Docker, or cloud-hosted)
 - Elixir 1.18 or later
 
@@ -13,8 +13,8 @@ This guide walks through adding ClickHouse as a data source in a Lotus-powered a
 ```elixir
 defp deps do
   [
-    {:lotus, "~> 1.0"},
-    {:lotus_clickhouse, "~> 0.1"}
+    {:lotus, "~> 2.0"},
+    {:lotus_clickhouse, "~> 0.3"}
   ]
 end
 ```

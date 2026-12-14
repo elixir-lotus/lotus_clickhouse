@@ -7,12 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-14
+
+The adapter runs on Lotus 2.0: it connects a ClickHouse source from a form,
+filters results by text, refuses functions that reach outside the query's
+tables, and reads `{{var}}` templates with ClickHouse's lexical rules.
+Requires Lotus `~> 2.0`; Lotus Web 2.0 shows the text filters and reads the
+templates with those rules.
+
+### Breaking Changes
+
+- **Requires Lotus v2.** The adapter drops the Lotus v1 compatibility guard
+  and no longer compiles against Lotus 1.x. Stay on 0.2 for Lotus `~> 1.3`.
+
 ### Added
 
 - **A form that connects a ClickHouse source from the app.** With Lotus v2,
   `Lotus.Source.Connections.kinds/0` lists `"clickhouse"` with its fields
-  (host, port, database, user, password, HTTPS), so a host or Lotus Pro can
-  let people connect a ClickHouse server without a repo in the config. A
+  (host, port, database, user, password, HTTPS), so a host can let people
+  connect a ClickHouse server without a repo in the config. A
   test logs in with a query, since Ch connects over HTTP without
   authenticating.
 - **Text filters on ClickHouse results.** `supported_filter_operators/0`
@@ -34,15 +47,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `hasColumnInTable`, ...). `readonly=1` refuses most of the table
   functions but not the scalar `file()`, `mergeTreeIndex`, `dictGet` or
   `hasColumnInTable`, and does not apply to a source run with writes
-  allowed. A name is refused in any case, quoted or not; with Lotus
-  core's sanitizer reading ClickHouse's lexical rules
-  (elixir-lotus/lotus#392), also behind backticks, `\'` or `#`.
-
-### Changed
-
-- **Requires Lotus v2.** The adapter now builds against Lotus core `main`
-  (v2) and drops the Lotus v1 compatibility guard; stay on 0.2.0 for
-  Lotus 1.3.
+  allowed. A name is refused in any case, quoted or not, and also behind
+  backticks, `\'` or `#`, since Lotus v2's sanitizer reads ClickHouse's
+  lexical rules.
 
 ### Fixed
 
