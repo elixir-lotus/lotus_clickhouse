@@ -4,7 +4,7 @@
 
 A Lotus statement here is ordinary SQL text, but it is ClickHouse SQL: typed `{$0:Type}` placeholders instead of `$1`, no transactions, and a read-only guarantee the server enforces rather than the session — see [Writing Queries](guides/writing-queries.md).
 
-> **0.1.0 — first release.** The adapter is complete against the `Lotus.Source.Adapters.Ecto.Dialect` contract in Lotus v1 and its integration suite runs against a live ClickHouse server, but its own surface — the type mapping, the editor configuration, the safety defaults — has no production users yet and may still move. Pin accordingly.
+> **0.3.0 — requires Lotus 2.0.** The adapter is complete against the `Lotus.Source.Adapters.Ecto.Dialect` contract in Lotus v2 and its integration suite runs against a live ClickHouse server, but its own surface — the type mapping, the editor configuration, the safety defaults — may still move before 1.0. Pin accordingly. For Lotus 1.3, stay on 0.2.
 
 ## Installation
 
@@ -13,8 +13,8 @@ Add both `lotus` and `lotus_clickhouse` to your `mix.exs`:
 ```elixir
 def deps do
   [
-    {:lotus, "~> 1.3"},
-    {:lotus_clickhouse, "~> 0.2"}
+    {:lotus, "~> 2.0"},
+    {:lotus_clickhouse, "~> 0.3"}
   ]
 end
 ```
