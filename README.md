@@ -19,6 +19,8 @@ def deps do
 end
 ```
 
+With [Lotus Web](https://github.com/elixir-lotus/lotus_web) 2.0, the query editor reads `{{var}}` templates with ClickHouse's lexical rules, and the results grid offers text filters.
+
 This pulls in `ecto_ch` (the Ecto adapter for ClickHouse) and `ch` (the underlying HTTP driver). Requires Elixir 1.18 or later. CI runs the suite on Elixir 1.18, 1.19 and 1.20 against ClickHouse 24.8.
 
 ## Configuring a data source

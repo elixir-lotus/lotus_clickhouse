@@ -12,7 +12,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 The adapter runs on Lotus 2.0: it connects a ClickHouse source from a form,
 filters results by text, refuses functions that reach outside the query's
 tables, and reads `{{var}}` templates with ClickHouse's lexical rules.
-Requires Lotus `~> 2.0`.
+Requires Lotus `~> 2.0`; Lotus Web 2.0 shows the text filters and reads the
+templates with those rules.
 
 ### Breaking Changes
 
